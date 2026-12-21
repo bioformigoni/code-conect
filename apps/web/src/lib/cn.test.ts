@@ -3,7 +3,8 @@ import { cn } from './cn'
 
 describe('cn', () => {
   it('joins conditional classes', () => {
-    expect(cn('a', false && 'b', 'c')).toBe('a c')
+    const active = false
+    expect(cn('a', active && 'b', 'c')).toBe('a c')
   })
 
   it('lets later tailwind classes win over conflicting ones', () => {
