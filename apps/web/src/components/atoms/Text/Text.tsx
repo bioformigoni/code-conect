@@ -3,7 +3,7 @@ import { cn } from '../../../lib/cn'
 
 const variants = {
   lead: 'text-xl text-text',
-  body: 'text-base text-text',
+  body: 'text-lg text-text',
   muted: 'text-base text-text-muted',
   caption: 'text-sm text-text',
 } as const

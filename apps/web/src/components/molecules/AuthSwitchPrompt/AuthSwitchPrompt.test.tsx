@@ -18,4 +18,19 @@ describe('AuthSwitchPrompt', () => {
       '/cadastro',
     )
   })
+
+  it('shows the question and the link in the inline layout', () => {
+    render(
+      <AuthSwitchPrompt
+        layout="inline"
+        question="Já tem conta?"
+        linkLabel="Faça seu login!"
+        linkIcon="login"
+        href="/login"
+      />,
+    )
+
+    expect(screen.getByText('Já tem conta?')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Faça seu login!' })).toHaveAttribute('href', '/login')
+  })
 })

@@ -54,14 +54,14 @@ export function LoginForm({
       noValidate
       aria-labelledby="login-heading"
       onSubmit={handleSubmit}
-      className={cn('flex flex-col', className)}
+      className={cn('mx-auto flex w-full flex-col lg:max-w-80', className)}
     >
       <Heading id="login-heading">Login</Heading>
       <Text variant="lead" className="mt-6">
         Boas-vindas! Faça seu login.
       </Text>
 
-      <div className="mt-8 flex flex-col gap-4">
+      <div className="mt-10 flex flex-col gap-4">
         <FormField
           label="Email ou usuário"
           name="user"
@@ -95,7 +95,12 @@ export function LoginForm({
         </TextLink>
       </div>
 
-      <Button type="submit" fullWidth className="mt-8" endIcon={<Icon name="arrow-right" />}>
+      <Button
+        type="submit"
+        fullWidth
+        className="mt-8"
+        endIcon={<Icon name="arrow-right" />}
+      >
         Login
       </Button>
     </form>

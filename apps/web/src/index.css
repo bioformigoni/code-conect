@@ -3,17 +3,30 @@
 @theme {
   --font-sans: 'Prompt', system-ui, sans-serif;
 
-  --color-page: #01080e;
-  --color-surface: #171d1f;
-  --color-field: #888888;
-  --color-field-text: #132e35;
-  --color-primary: #81fe88;
-  --color-primary-hover: #a6ffab;
-  --color-on-primary: #132e35;
-  --color-text: #e1e1e1;
-  --color-text-muted: #bcbcbc;
-  --color-danger: #ff8a8a;
-  --color-decor: #07161b;
+  /* Project palette, from the Figma style guide. The only place with hex values. */
+  --color-graphite: #00090e;
+  --color-petrol: #132e35;
+  --color-highlight: #81fe88;
+  --color-pastel: #bfffc3;
+  --color-gray-dark: #171d1f;
+  --color-gray-base: #3e3e3f;
+  --color-gray-medium: #888888;
+  --color-gray-light: #bcbcbc;
+  --color-offwhite: #e1e1e1;
+}
+
+/* Semantic roles used by the components; each one points to a palette colour. */
+@theme inline {
+  --color-page: var(--color-graphite);
+  --color-surface: var(--color-gray-dark);
+  --color-field: var(--color-gray-medium);
+  --color-field-text: var(--color-gray-dark);
+  --color-primary: var(--color-highlight);
+  --color-primary-hover: var(--color-pastel);
+  --color-on-primary: var(--color-petrol);
+  --color-text: var(--color-offwhite);
+  --color-text-muted: var(--color-gray-medium);
+  --color-danger: var(--color-red-400);
 }
 
 @layer base {

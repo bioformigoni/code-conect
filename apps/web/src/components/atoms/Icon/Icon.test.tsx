@@ -13,4 +13,9 @@ describe('Icon', () => {
     render(<Icon name="clipboard" title="Cadastro" />)
     expect(screen.getByRole('img', { name: 'Cadastro' })).toBeInTheDocument()
   })
+
+  it('renders the login icon', () => {
+    render(<Icon name="login" title="Entrar" />)
+    expect(screen.getByRole('img', { name: 'Entrar' })).toBeInTheDocument()
+  })
 })

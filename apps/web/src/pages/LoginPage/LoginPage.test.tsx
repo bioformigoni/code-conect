@@ -21,7 +21,7 @@ describe('LoginPage', () => {
     expect(screen.getByLabelText('Senha')).toBeInTheDocument()
     expect(screen.getByRole('img', { name: /code connect/i })).toHaveAttribute(
       'src',
-      '/banner-login.png',
+      '/banner-login.webp',
     )
     expect(screen.getByRole('button', { name: 'Github' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Gmail' })).toBeInTheDocument()
