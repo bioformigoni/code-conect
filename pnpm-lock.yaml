@@ -80,6 +80,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@fontsource/prompt':
+        specifier: ^6.0.1
+        version: 6.0.1
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -221,6 +224,9 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@fontsource/prompt@6.0.1':
+    resolution: {integrity: sha512-9gPWEXYA+T26wazoOMuZ54MlDUD1/Wz6lHYsXlgFIbG+04aR8Jw0YleTCO5axosw4aRKMu54maU3aC5kX2GXZA==}
 
   '@inquirer/ansi@2.1.2':
     resolution: {integrity: sha512-gs91nc/KlpNAEWKdSrxZ+Sqwv/IxWMXvGkORdr0gmAz1eDre1o9Y7RCusRMS78TvUyNGiy+nPjQpIsMk2FDZfg==}
@@ -2688,6 +2694,8 @@ snapshots:
   '@exodus/bytes@1.16.0(@noble/hashes@1.8.2)':
     optionalDependencies:
       '@noble/hashes': 1.8.2
+
+  '@fontsource/prompt@6.0.1': {}
 
   '@inquirer/ansi@2.1.2': {}
 
