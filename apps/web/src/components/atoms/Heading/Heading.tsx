@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react'
 import { cn } from '../../../lib/cn'
 
 const sizes = {
-  1: 'text-3xl font-semibold',
+  1: 'text-2xl font-semibold lg:text-3xl',
   2: 'text-2xl font-semibold',
   3: 'text-xl font-medium',
 } as const

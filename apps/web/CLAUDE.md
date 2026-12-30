@@ -55,3 +55,19 @@ Rules:
 - Snapshot tests don't count as coverage of essential use.
 
 > Setup status: no test runner is installed yet. Add Vitest, Testing Library and jsdom, a `test` script in `package.json`, and include `web` in the root `pnpm test` script.
+
+## Performance: Lighthouse
+
+- Measure the **build**, never `pnpm dev`: the dev server sends megabytes of unminified React, so its LCP, JavaScript and page weight results mean nothing. Run `pnpm web build`, then `pnpm web preview`, and test `http://localhost:4173`.
+- Use an incognito window: browser extensions load their own scripts and end up in the report.
+- Every `<img>` gets `width` and `height` (the file's 1x size), so the page doesn't shift while it loads. The main image of a page also gets `fetchPriority="high"`.
+- Photos are WebP in `public/`, in 1x, 1.5x and 2x (see `src/config/authBanners.ts`).
+
+## Accessibility: WCAG 2.2 AA
+
+The target is **level AA**. `pnpm test:a11y` builds the app and checks it in Chromium with Playwright + axe-core at 320, 768 and 1280px; `pnpm web test:a11y:report` opens the HTML report. First run on a machine: `pnpm web exec playwright install chromium`.
+
+- Tests live in `a11y/*.a11y.ts`. Add every new page to `a11y/screens.ts` so the whole suite covers it.
+- Every page sets its own title with `useDocumentTitle` (`src/lib`), and a form submitted with errors moves the focus to the first invalid field (`focusFirstInvalid`).
+- Don't silence a failure by disabling a rule; fix the component.
+- Automated checks cover only part of WCAG: a passing suite is not proof of conformance.

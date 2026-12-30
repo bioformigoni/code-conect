@@ -25,7 +25,7 @@ export function Button({
     <button
       type={type}
       className={cn(
-        'inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded px-6 text-lg font-semibold transition-colors',
+        'inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-3 text-lg font-semibold transition-colors',
         'outline-none focus-visible:ring-2 focus-visible:ring-text focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
         'disabled:cursor-not-allowed disabled:opacity-60',
         variants[variant],

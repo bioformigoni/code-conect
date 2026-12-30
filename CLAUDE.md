@@ -23,6 +23,7 @@ pnpm dev:api        # api only (nest start --watch, PORT defaults to 3000)
 pnpm build          # build every workspace package
 pnpm lint           # oxlint in every package
 pnpm test           # api unit tests (only the api has tests)
+pnpm test:a11y      # web accessibility suite (WCAG 2.2 AA), not part of `pnpm test`
 pnpm api <script>   # run any api script, e.g. `pnpm api test:e2e`
 pnpm web <script>   # run any web script, e.g. `pnpm web preview`
 ```
@@ -42,6 +43,23 @@ Web build runs `tsc -b` before `vite build`, so type errors fail the build (`noU
 - `apps/api/src/app.module.ts` registers `ObserveModule` (NestJS Observe telemetry); it stays inert until `OBSERVE_APP_KEY`/`OBSERVE_APP_SECRET` are set in `.env`. Don't write those keys yourself.
 - `.env*` files are git-ignored (except `.env.example`).
 - App-specific rules: `apps/api/CLAUDE.md` (REST conventions) and `apps/web/CLAUDE.md` (Atomic Design, Tailwind, a test for every component).
+
+## Web: colours and sizes
+
+The theme lives in `apps/web/src/index.css`. These rules also apply when implementing a Figma design.
+
+**Colours**: no colour values in components (`bg-[#171d1f]`, inline styles). The theme has two layers:
+
+- **Palette** (`@theme`): the colours of the Figma style guide (`graphite`, `petrol`, `highlight`, `offwhite`…). It is the only place in the CSS and components with hex values.
+- **Roles** (`@theme inline`): what each colour is for (`page`, `surface`, `primary`, `text`, `danger`…), always pointing to a palette colour with `var()`.
+
+Components use the roles (`bg-surface`, `text-text-muted`), not the palette. For a new colour, reuse a role if one fits; otherwise add a role, and add to the palette only colours that are in the style guide. If the guide has none, use a Tailwind default colour (`danger` is `red-400`).
+
+**Sizes**: use the Tailwind default token closest to the design, even if it is a pixel or two off.
+
+- Don't override or add font sizes (`--text-*`) in the theme, and don't use arbitrary values (`text-[15px]`, `w-[407px]`).
+- On a tie between two font sizes, take the smaller one. Figma to token: 12.5px `text-xs`, 15px `text-sm`, 18px `text-lg`, 22px `text-xl`, 26px `text-2xl`, 31px `text-3xl`.
+- For spacing and dimensions, use whole steps of the scale: `w-102`, not `w-101.75`.
 
 ## Git: Conventional Commits
 

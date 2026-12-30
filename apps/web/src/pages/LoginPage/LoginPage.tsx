@@ -2,13 +2,11 @@ import { Link } from 'react-router'
 import { AuthSwitchPrompt } from '../../components/molecules/AuthSwitchPrompt'
 import { AuthBanner } from '../../components/organisms/AuthBanner'
 import { LoginForm, type LoginFormValues } from '../../components/organisms/LoginForm'
-import { SocialLogin, type SocialProvider } from '../../components/organisms/SocialLogin'
+import { SocialLogin } from '../../components/organisms/SocialLogin'
 import { AuthTemplate } from '../../components/templates/AuthTemplate'
-
-const socialProviders: SocialProvider[] = [
-  { id: 'github', label: 'Github', iconSrc: '/github.png' },
-  { id: 'google', label: 'Gmail', iconSrc: '/gmail.png' },
-]
+import { loginBanner } from '../../config/authBanners'
+import { socialProviders } from '../../config/socialProviders'
+import { useDocumentTitle } from '../../lib/useDocumentTitle'
 
 // TODO: integrar com a API de autenticação quando o endpoint existir.
 function handleLogin(_values: LoginFormValues) {}
@@ -17,11 +15,13 @@ function handleLogin(_values: LoginFormValues) {}
 function handleSocialLogin(_providerId: string) {}
 
 export function LoginPage() {
+  useDocumentTitle('Login')
+
   return (
     <AuthTemplate
       banner={
         <AuthBanner
-          src="/banner-login.png"
+          {...loginBanner}
           alt="Mulher sorrindo enquanto programa em um ambiente iluminado por telas verdes, com o logo code connect"
         />
       }

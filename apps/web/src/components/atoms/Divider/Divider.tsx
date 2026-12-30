@@ -7,14 +7,14 @@ export interface DividerProps extends Omit<ComponentProps<'div'>, 'children'> {
 
 export function Divider({ label, className, ...props }: DividerProps) {
   if (!label) {
-    return <hr className={cn('border-text-muted', className)} />
+    return <hr className={cn('border-text', className)} />
   }
 
   return (
     <div className={cn('flex items-center gap-4', className)} {...props}>
-      <span aria-hidden="true" className="h-px flex-1 bg-text-muted" />
+      <span aria-hidden="true" className="h-px flex-1 bg-text" />
       <span className="text-sm text-text">{label}</span>
-      <span aria-hidden="true" className="h-px flex-1 bg-text-muted" />
+      <span aria-hidden="true" className="h-px flex-1 bg-text" />
     </div>
   )
 }

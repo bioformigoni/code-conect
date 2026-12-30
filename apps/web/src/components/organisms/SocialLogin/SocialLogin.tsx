@@ -6,6 +6,8 @@ export interface SocialProvider {
   id: string
   label: string
   iconSrc: string
+  iconWidth: number
+  iconHeight: number
 }
 
 export interface SocialLoginProps {
@@ -22,14 +24,16 @@ export function SocialLogin({
   className,
 }: SocialLoginProps) {
   return (
-    <section aria-label={label} className={cn('flex flex-col gap-4', className)}>
+    <section aria-label={label} className={cn('flex flex-col gap-2', className)}>
       <Divider label={label} />
-      <ul className="flex justify-center gap-6">
+      <ul className="flex items-center justify-center gap-6">
         {providers.map((provider) => (
           <li key={provider.id}>
             <SocialButton
               label={provider.label}
               iconSrc={provider.iconSrc}
+              iconWidth={provider.iconWidth}
+              iconHeight={provider.iconHeight}
               onClick={() => onSelect(provider.id)}
             />
           </li>

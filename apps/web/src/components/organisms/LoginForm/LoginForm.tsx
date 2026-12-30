@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { Link } from 'react-router'
 import { cn } from '../../../lib/cn'
+import { focusFirstInvalid } from '../../../lib/focusFirstInvalid'
 import { Button } from '../../atoms/Button'
 import { Checkbox } from '../../atoms/Checkbox'
 import { Heading } from '../../atoms/Heading'
@@ -44,8 +46,11 @@ export function LoginForm({
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    const form = event.currentTarget
     const nextErrors = validate(values)
-    setErrors(nextErrors)
+    // Rendered right away so the invalid fields are marked before focusing.
+    flushSync(() => setErrors(nextErrors))
+    focusFirstInvalid(form)
     if (Object.keys(nextErrors).length === 0) onSubmit(values)
   }
 
@@ -54,14 +59,14 @@ export function LoginForm({
       noValidate
       aria-labelledby="login-heading"
       onSubmit={handleSubmit}
-      className={cn('flex flex-col', className)}
+      className={cn('mx-auto flex w-full flex-col lg:max-w-80', className)}
     >
       <Heading id="login-heading">Login</Heading>
       <Text variant="lead" className="mt-6">
         Boas-vindas! Faça seu login.
       </Text>
 
-      <div className="mt-8 flex flex-col gap-4">
+      <div className="mt-10 flex flex-col gap-4">
         <FormField
           label="Email ou usuário"
           name="user"
@@ -95,7 +100,12 @@ export function LoginForm({
         </TextLink>
       </div>
 
-      <Button type="submit" fullWidth className="mt-8" endIcon={<Icon name="arrow-right" />}>
+      <Button
+        type="submit"
+        fullWidth
+        className="mt-8"
+        endIcon={<Icon name="arrow-right" />}
+      >
         Login
       </Button>
     </form>
