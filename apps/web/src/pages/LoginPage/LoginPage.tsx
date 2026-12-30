@@ -6,6 +6,7 @@ import { SocialLogin } from '../../components/organisms/SocialLogin'
 import { AuthTemplate } from '../../components/templates/AuthTemplate'
 import { loginBanner } from '../../config/authBanners'
 import { socialProviders } from '../../config/socialProviders'
+import { useDocumentTitle } from '../../lib/useDocumentTitle'
 
 // TODO: integrar com a API de autenticação quando o endpoint existir.
 function handleLogin(_values: LoginFormValues) {}
@@ -14,6 +15,8 @@ function handleLogin(_values: LoginFormValues) {}
 function handleSocialLogin(_providerId: string) {}
 
 export function LoginPage() {
+  useDocumentTitle('Login')
+
   return (
     <AuthTemplate
       banner={

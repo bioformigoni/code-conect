@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { Link } from 'react-router'
 import { cn } from '../../../lib/cn'
+import { focusFirstInvalid } from '../../../lib/focusFirstInvalid'
 import { Button } from '../../atoms/Button'
 import { Checkbox } from '../../atoms/Checkbox'
 import { Heading } from '../../atoms/Heading'
@@ -44,8 +46,11 @@ export function LoginForm({
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    const form = event.currentTarget
     const nextErrors = validate(values)
-    setErrors(nextErrors)
+    // Rendered right away so the invalid fields are marked before focusing.
+    flushSync(() => setErrors(nextErrors))
+    focusFirstInvalid(form)
     if (Object.keys(nextErrors).length === 0) onSubmit(values)
   }
 

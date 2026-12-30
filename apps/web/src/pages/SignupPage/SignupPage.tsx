@@ -6,6 +6,7 @@ import { SocialLogin } from '../../components/organisms/SocialLogin'
 import { AuthTemplate } from '../../components/templates/AuthTemplate'
 import { signupBanner } from '../../config/authBanners'
 import { socialProviders } from '../../config/socialProviders'
+import { useDocumentTitle } from '../../lib/useDocumentTitle'
 
 // TODO: integrar com a API de cadastro quando o endpoint existir.
 function handleSignup(_values: SignupFormValues) {}
@@ -14,6 +15,8 @@ function handleSignup(_values: SignupFormValues) {}
 function handleSocialLogin(_providerId: string) {}
 
 export function SignupPage() {
+  useDocumentTitle('Cadastro')
+
   return (
     <AuthTemplate
       banner={

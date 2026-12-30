@@ -42,6 +42,7 @@ describe('SignupForm', () => {
     expect(screen.getByLabelText('Nome')).toHaveAccessibleDescription('Informe seu nome')
     expect(screen.getByLabelText('Email')).toHaveAccessibleDescription('Informe seu email')
     expect(screen.getByLabelText('Senha')).toHaveAccessibleDescription('Informe sua senha')
+    expect(screen.getByLabelText('Nome')).toHaveFocus()
     expect(onSubmit).not.toHaveBeenCalled()
   })
 
@@ -55,6 +56,7 @@ describe('SignupForm', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Cadastrar' }))
 
     expect(screen.getByLabelText('Email')).toHaveAccessibleDescription('Informe um email válido')
+    expect(screen.getByLabelText('Email')).toHaveFocus()
     expect(onSubmit).not.toHaveBeenCalled()
   })
 })

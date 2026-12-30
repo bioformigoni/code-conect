@@ -16,6 +16,7 @@ describe('SignupPage', () => {
   it('shows the sign-up form, the banner and the social options', () => {
     renderPage()
 
+    expect(document.title).toBe('Cadastro | code connect')
     expect(screen.getByRole('heading', { level: 1, name: 'Cadastro' })).toBeInTheDocument()
     expect(screen.getByLabelText('Nome')).toBeInTheDocument()
     expect(screen.getByLabelText('Email')).toBeInTheDocument()

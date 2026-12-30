@@ -16,6 +16,7 @@ describe('LoginPage', () => {
   it('shows the login form, the banner and the social options', () => {
     renderPage()
 
+    expect(document.title).toBe('Login | code connect')
     expect(screen.getByRole('heading', { level: 1, name: 'Login' })).toBeInTheDocument()
     expect(screen.getByLabelText('Email ou usuário')).toBeInTheDocument()
     expect(screen.getByLabelText('Senha')).toBeInTheDocument()

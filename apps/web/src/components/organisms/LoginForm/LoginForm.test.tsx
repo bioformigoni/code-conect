@@ -51,6 +51,7 @@ describe('LoginForm', () => {
       'Informe seu email ou usuário',
     )
     expect(screen.getByLabelText('Senha')).toHaveAccessibleDescription('Informe sua senha')
+    expect(screen.getByLabelText('Email ou usuário')).toHaveFocus()
     expect(onSubmit).not.toHaveBeenCalled()
   })
 })
